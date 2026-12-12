@@ -9,7 +9,7 @@
 - 👨‍💻 Data Engineer
 - 🐍 Code Hobbyist
 - 🛡️ Cybersecurity Enthusiast
-- 🌱 Currently learning about Cloud Services, Terraform, and AI Engineering
+- 🌱 Currently learning about Cloud Architecture, Terraform, and AI Engineering
 
 
 <br/>
@@ -40,6 +40,8 @@
         <gaming>FPSs</gaming>
         <gaming>Puzzle-based</gaming>
     </hobbies>
+    <challenge>Disney CyberSecurity CTF 2026 Top 10 Team - Shadow IT</challenge>
+    <challenge>Disney SDCoP CyberRange 'Shred' CTF 2026 3rd Place (Individual)</challenge>
     <challenge>Disney CyberSecurity CTF 2025 Top 15 Team for 'Champion League' - Shadow IT</challenge>
     <challenge>Disney CyberSecurity CTF 2024 Top 10 Team - Shadow IT</challenge>
     <challenge>Disney CyberSecurity CTF 2023 Top 20 Team - Shadow IT</challenge>
