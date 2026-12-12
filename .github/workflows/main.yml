@@ -10,12 +10,26 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: k2bd/advent-readme-stars@v1.0.3
-        with:
-          userId: 2735709
-          sessionCookie: ${{ secrets.AOC_SESSION }}
-          headerPrefix: '###'
-      - uses: stefanzweifel/git-auto-commit-action@v5 # use v5
-        with:
-          commit_message: Update README stars
+      # GitHub's own checkout action, pinned to the commit of v6.1.0 so a
+      # moved tag can't change what runs.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      # Our own script, stdlib-only Python (preinstalled on the runner).
+      - name: Update Advent of Code table
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+          AOC_USER_ID: "2735709"
+          AOC_HEADER_PREFIX: "###"
+        run: python3 .github/scripts/advent_readme_stars.py
+
+      - name: Commit README if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update README stars"
+          git push
